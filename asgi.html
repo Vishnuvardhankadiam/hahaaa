@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+      font-family: Arial, sans-serif;
+    }
+
+    .card {
+      background: #fff;
+      padding: 40px;
+      text-align: center;
+      border-radius: 12px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      position: relative;
+      width: 340px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin: 15px;
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    #yesBtn {
+      background: #ff4d6d;
+      color: #fff;
+    }
+
+    .no-wrapper {
+      display: inline-block; /* keeps NO beside YES initially */
+      position: relative;    /* changes to absolute when moving */
+      transition: left 0.3s ease, top 0.3s ease, transform 0.3s ease;
+    }
+
+    #noBtn {
+      background: #ddd;
+    }
+
+    .no-text {
+      font-size: 12px;
+      color: #444;
+      margin-top: 4px;
+      transition: opacity 0.3s ease;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Dumbuuu,</h2>
+    <h1>Will you be my Valentine? 💖</h1>
+    <p>Choose wisely (The "No" button is shy)</p>
+
+    <button id="yesBtn" onclick="yesClicked()">YES</button>
+
+    <!-- Starts right beside YES -->
+    <div class="no-wrapper" id="noWrap">
+      <button id="noBtn">NO</button>
+      <div class="no-text" style="color: black;">pls oh no don’t press 😭</div>
+    </div>
+  </div>
+
+  <script>
+    const noWrap = document.getElementById("noWrap");
+    const card = document.querySelector(".card");
+    const noText = noWrap.querySelector(".no-text");
+
+    const messages = [
+      "pls oh no don’t press 😭",
+      "ahhh not again 😱",
+      "save meee 🏃‍♂️💨",
+      "nooo mercy 💔",
+      "why u bully me 😢",
+      "spare meeee 🙏"
+    ];
+
+    let msgIndex = 0;
+
+    noWrap.addEventListener("mouseover", () => {
+      // Switch to absolute positioning once it starts running away
+      noWrap.style.position = "absolute";
+
+      const cardRect = card.getBoundingClientRect();
+      const x = Math.random() * (cardRect.width - noWrap.offsetWidth);
+      const y = Math.random() * (cardRect.height - noWrap.offsetHeight);
+
+      noWrap.style.left = x + "px";
+      noWrap.style.top = y + "px";
+      noWrap.style.transform = `rotate(${Math.random() * 40 - 20}deg)`;
+
+      noText.style.opacity = 0;
+      setTimeout(() => {
+        noText.textContent = messages[msgIndex];
+        msgIndex = (msgIndex + 1) % messages.length;
+        noText.style.opacity = 1;
+      }, 200);
+    });
+
+    function yesClicked() {
+      document.body.innerHTML =
+        "<h1 style='color:white; text-align:center;'>Yay! 💖 Happy Valentine’s Day 😍</h1>";
+    }
+  </script>
+</body>
+</html>
